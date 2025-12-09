@@ -20,7 +20,7 @@ resource "azurerm_resource_group" "rg" {
 
 
 module "vnet" {
-  source = "./terraform-azurevm-vnet"
+  source               = "./terraform-azurevm-vnet"
   resource_group_name  = "test-rg"
   location             = "westus"
   vnet_name            = "new-vnet"

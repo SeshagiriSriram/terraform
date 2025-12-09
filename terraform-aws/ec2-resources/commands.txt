@@ -1,0 +1,6 @@
+terraform output -raw private_key_pem > webserver-key.pem
+chmod 400 webserver-key.pem
+icacls.exe webserver-key.pem /inheritance:r
+icacls.exe webserver-key.pem /grant:r "%USERNAME%:R"
+terraform output webserver_public_ip
+ssh -i webserver-key.pem ec2-user@<PUBLIC_IP>

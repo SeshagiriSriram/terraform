@@ -1,8 +1,7 @@
 resource "aws_security_group" "http_access" {
   name        = "http_access"
   description = "SG module Sriram"
-  vpc_id = var.vpc_id
-
+  vpc_id      = var.vpc_id
 
   ingress {
     from_port   = "22"
@@ -17,8 +16,8 @@ resource "aws_security_group" "http_access" {
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
-  
-   ingress {
+
+  ingress {
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
